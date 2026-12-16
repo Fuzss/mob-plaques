@@ -16,7 +16,6 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityAttachment;
@@ -148,7 +147,7 @@ public class MobPlaqueHandler {
         float plaqueScale = (float) MobPlaques.CONFIG.get(ClientConfig.class).plaqueScale;
         if (MobPlaques.CONFIG.get(ClientConfig.class).scaleWithDistance) {
             double entityInteractionRange = Minecraft.getInstance().player.entityInteractionRange();
-            double scaleRatio = Mth.clamp((distanceToCameraSq - Math.pow(entityInteractionRange / 2.0, 2.0)) / (
+            double scaleRatio = Math.clamp((distanceToCameraSq - Math.pow(entityInteractionRange / 2.0, 2.0)) / (
                     Math.pow(entityInteractionRange * 2.0, 2.0) / 2.0), 0.0, 2.0);
             plaqueScale *= (float) (1.0 + scaleRatio);
         }

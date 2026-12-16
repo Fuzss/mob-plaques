@@ -73,7 +73,7 @@ public class HealthPlaqueRenderer extends TransitionPlaqueRenderer {
      */
     private static Hud.HeartType forEntity(LivingEntity livingEntity) {
         if (livingEntity.hasEffect(MobEffects.POISON)) {
-            return Hud.HeartType.POISIONED;
+            return Hud.HeartType.POISONED;
         } else if (livingEntity.hasEffect(MobEffects.WITHER)) {
             return Hud.HeartType.WITHERED;
         } else if (livingEntity.isFullyFrozen()) {

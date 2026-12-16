@@ -1,7 +1,8 @@
 package fuzs.mobplaques.common.config;
 
-import fuzs.puzzleslib.common.api.init.v3.tags.TagFactory;
+import fuzs.puzzleslib.common.api.init.v4.ContentRegistrationHelper;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
@@ -68,7 +69,9 @@ public enum MobSelector {
         }
     },
     BOSS {
-        static final TagKey<EntityType<?>> BOSSES_ENTITY_TYPE_TAG = TagFactory.COMMON.registerEntityTypeTag("bosses");
+        static final TagKey<EntityType<?>> BOSSES_ENTITY_TYPE_TAG = TagKey.create(
+                Registries.ENTITY_TYPE,
+                ContentRegistrationHelper.commonId("bosses"));
 
         @Override
         public boolean isSettingEnabled(ClientConfig.MobSelectorsConfig config) {

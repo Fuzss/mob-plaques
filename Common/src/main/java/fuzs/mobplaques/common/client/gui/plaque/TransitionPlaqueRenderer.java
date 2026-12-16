@@ -5,7 +5,6 @@ import fuzs.puzzleslib.common.api.config.v3.ValueCallback;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public abstract class TransitionPlaqueRenderer extends MobPlaqueRenderer {
@@ -46,7 +45,7 @@ public abstract class TransitionPlaqueRenderer extends MobPlaqueRenderer {
     }
 
     private float getValuePercentage(MobPlaquesRenderState renderState) {
-        return Mth.clamp(this.getValue(renderState) / (float) this.getMaxValue(renderState), 0.0F, 1.0F);
+        return Math.clamp(this.getValue(renderState) / (float) this.getMaxValue(renderState), 0.0F, 1.0F);
     }
 
     @Override
